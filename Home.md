@@ -3,6 +3,9 @@ Welcome to the ZFS-root-filesystem-ubuntu wiki!
 * 64-bit Ubuntu 16.04 boot/install CD/USB/DVD, full installer not server, netboot or alternative
 * 16Gb+ drive that is or can be completely wiped
 * 4GB memory recommended
+#Sources
+before read this we use the wiki of https://github.com/zfsonlinux/pkg-zfs/wiki/HOWTO-install-Ubuntu-16.04-to-a-Whole-Disk-Native-ZFS-Root-Filesystem-using-Ubiquity-GUI-installer/
+but we just add the difference we got from the original and what we change
 
 #STEP 0 :Check before installation
 When you do "sudo apt-get update" you have problem with streamcli you have to do this in cli : "sudo apt-get upgrade"
@@ -22,3 +25,55 @@ zpool create -o ashift=12 -O atime=off -O compression=lz4 -O normalization=formD
 zfs create -V 10G t5500/tmp
 
 ```
+#Launch ubuntu installer
+It's on your Desktop make sure to choose **"something else"** in **installation type**
+When you will see all the drive you just have to scroll down and select zd0 add a new partition table then you can clic on zd0p1 and clic on "+", Select EXT4 and mountpoint=/ In the Bootloader dropdown, select "/dev/zd0" Press "Install Now"
+#Copy your Ubuntu image to the ZFS filesystem
+***Create all of the dataset you need before the rsync***
+```
+mount /dev/zd0p1 /mnt
+zfs create alexandria/ROOT
+zfs create alexandria/ROOT/ubuntu
+# rsync -avPX /mnt/. /t5500/ROOT/ubuntu/.
+```
+#mount zfs
+```
+for d in proc sys dev; do mount --bind /$d /t5500/ROOT/ubuntu/$d; done
+# chroot /alexandria/ROOT/ubuntu
+echo "nameserver 8.8.8.8" | tee -a /etc/resolv.conf
+apt-get update
+apt-get install zfs-initramfs
+# nano  /etc/default/grub       ## add Find GRUB_CMDLINE_LINUX= and add "boot=zfs rpool=alexandria bootfs=alexandria/ROOT/ubuntu"
+```
+#prepare the grub partition
+we need to link the partition with device because if we don't the grub won't see the partition and ***you have to do it on all of your disk***
+```
+#***do it on all of your disk***
+sgdisk -a1 -n2:512:100M -t2:EF02 /dev/disk/by-id/ata-TOSHIBA_DT01ACA200_46GR399KAS
+#***do this for each partition you have so the partition link to his disk***
+ln -sf /dev/ata-TOSHIBA_DT01ACA200_46GR399KAS-part1 /dev/ata-TOSHIBA_DT01ACA200_46GR399KAS
+# update-grub
+#***do it on all of your disk ***
+# grub-install /dev/disk/by-id/ata-TOSHIBA_DT01ACA200_46GR399KAS
+```
+#Set Mountpoint and reboot
+```
+exit
+umount -R /alexandria/ROOT/ubuntu-1
+zfs set mountpoint=/ alexandria/ROOT/ubuntu-1
+zfs snapshot alexandria/ROOT/ubuntu-1@pre-reboot
+umount /mnt
+zpool export alexandria
+# reboot
+```
+#last commands
+after your reboot on the system you just have to do this to have any snapshot to recover and update the system
+
+sudo zfs snapshot alexandria/ROOT/ubuntu-1@post-reboot
+sudo zfs destroy alexandria/ubuntu-temp
+#***do this for each partition you have so the partition with his disk***
+ln -sf /dev/ata-TOSHIBA_DT01ACA200_46GR399KAS-part1 /dev/ata-TOSHIBA_DT01ACA200_46GR399KAS
+sudo apt-get update
+sudo apt-get dist-upgrade
+#if you got an error please check if the links are correct
+sudo zfs snapshot alexandria/ROOT/ubuntu-1@post-reboot-updates
