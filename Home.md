@@ -18,7 +18,7 @@ you can check with ls /dev/disk/by-id/ -la
 #STEP 1 : Prepare The Install Environment
 Launch gparted and create a new partition table and choose gpt on all of your disk which you want to add in zfs
 
-#STEP 2 : installation of zfs on the live/cd
+#STEP 2 : Installation of zfs on the live/cd
 We choose raidz2 but you can take whatever you want but if do mirror you have to choose in the kernel which it should took for the boot ...
 ```
 sudo su
