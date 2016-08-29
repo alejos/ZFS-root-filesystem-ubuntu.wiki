@@ -3,6 +3,7 @@ Welcome to the ZFS-root-filesystem-ubuntu wiki!
 * 64-bit Ubuntu 16.04 boot/install CD/USB/DVD, full installer not server, netboot or alternative
 * 16Gb+ drive that is or can be completely wiped
 * 4GB memory recommended
+
 #Sources
 We use this wiki as reference 
 https://github.com/zfsonlinux/pkg-zfs/wiki/HOWTO-install-Ubuntu-16.04-to-a-Whole-Disk-Native-ZFS-Root-Filesystem-using-Ubiquity-GUI-installer/
