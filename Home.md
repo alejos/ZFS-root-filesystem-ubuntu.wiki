@@ -4,7 +4,7 @@ Welcome to the ZFS-root-filesystem-ubuntu wiki!
 * 16Gb+ drive that is or can be completely wiped
 * 4GB memory recommended
 #Sources
-before read this we use the wiki of https://github.com/zfsonlinux/pkg-zfs/wiki/HOWTO-install-Ubuntu-16.04-to-a-Whole-Disk-Native-ZFS-Root-Filesystem-using-Ubiquity-GUI-installer/
+Before read this we use the wiki of https://github.com/zfsonlinux/pkg-zfs/wiki/HOWTO-install-Ubuntu-16.04-to-a-Whole-Disk-Native-ZFS-Root-Filesystem-using-Ubiquity-GUI-installer/
 but we just add the difference we got from the original and what we change
 
 #STEP 0 :Check before installation
@@ -13,7 +13,7 @@ Do a "rm /dev/disk/by-id/*" to clean the device ID
 Make sure to install "gparted" and make a refresh to reload the device ID
 you can check with ls /dev/disk/by-id/ -la
 #STEP 1 : Prepare The Install Environment
-launch gparted and create a new partition table and choose gpt on all of your disk which you want to add in zfs
+Launch gparted and create a new partition table and choose gpt on all of your disk which you want to add in zfs
 #STEP 2 :installation of zfs on the live/cd
 We choose raidz2 but you can take whatever you want but if do mirror you have to choose in the kernel which it should took for the boot ...
 ```
@@ -46,12 +46,12 @@ apt-get install zfs-initramfs
 # nano  /etc/default/grub       ## add Find GRUB_CMDLINE_LINUX= and add "boot=zfs rpool=t5500 bootfs=t5500/ROOT/ubuntu"
 ```
 #Prepare the grub partition
-we need to link the partition with device because if we don't the grub won't see the partition and ***you have to do it on all of your disk***
+We need to link the partition with device because if we don't the grub won't see the partition and ***you have to do it on all of your disk***
 ***Be careful with the links (ln) if you failed one use unlink /dev/deviceWhichFailed***
 ```
-#***do it on all of your disk***
+#***Do it on all of your disk***
 sgdisk -a1 -n2:512:100M -t2:EF02 /dev/disk/by-id/ata-TOSHIBA_DT01ACA200_46GR399KAS
-#***do this for each partition you have so the partition link to his disk***
+#***Do this for each partition you have so the partition link to his disk***
 ln -sf /dev/ata-TOSHIBA_DT01ACA200_46GR399KAS-part1 /dev/ata-TOSHIBA_DT01ACA200_46GR399KAS
 # update-grub
 #***do it on all of your disk ***
@@ -68,16 +68,16 @@ zpool export t5500
 # reboot
 ```
 #Almost finish just a few commands
-after your reboot on the system you just have to update the system and make a new a snapshot if you need to recover you can use zpool rollback t5500/@nameOfYourSnapshot
+After your reboot on the system you just have to update the system and make a new a snapshot if you need to recover you can use zpool rollback t5500/@nameOfYourSnapshot
 To make a list of all your snapshot : zfs list -t snapshot
 ```
 sudo zfs snapshot t5500/ROOT/ubuntu-1@post-reboot
 sudo zfs destroy t5500/ubuntu-temp
-#***do this for each partition you have so the partition with his disk***
+#***Do this for each partition you have so the partition with his disk***
 ln -sf /dev/ata-TOSHIBA_DT01ACA200_46GR399KAS-part1 /dev/ata-TOSHIBA_DT01ACA200_46GR399KAS
 sudo apt-get update
 sudo apt-get dist-upgrade
-#if you got an error please check if the links are correct
+#If you got an error please check if the links are correct
 sudo zfs snapshot t5500/ROOT/ubuntu-1@post-reboot-updates
 zpool scrub t5500
 ```
@@ -89,7 +89,7 @@ sudo apt-get upgrade
 sudo apt-get update
 ```
 ###grub-probe:error:failed to get canonical path of /cow.
-your links isn't correct so you can unlink them and recreate again
+Your links isn't correct so you can unlink them and recreate again
 ```
 ln -sf /dev/diskA-part1 /dev/diskA
 ln -sf /dev/diskB-part1 /dev/diskB
