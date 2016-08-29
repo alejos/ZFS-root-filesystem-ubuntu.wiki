@@ -8,14 +8,17 @@ Welcome to the ZFS-root-filesystem-ubuntu wiki!
 We use this wiki as reference 
 https://github.com/zfsonlinux/pkg-zfs/wiki/HOWTO-install-Ubuntu-16.04-to-a-Whole-Disk-Native-ZFS-Root-Filesystem-using-Ubiquity-GUI-installer/
 but we use 3-5 disk for this tutoriel
-#STEP 0 :Check before installation
+
+#STEP 0 : Check before installation
 When you do "sudo apt-get update" you have problem with streamcli you have to do this in cli : "sudo apt-get upgrade"
 Do a "rm /dev/disk/by-id/*" to clean the device ID
 Make sure to install "gparted" and make a refresh to reload the device ID
 you can check with ls /dev/disk/by-id/ -la
+
 #STEP 1 : Prepare The Install Environment
 Launch gparted and create a new partition table and choose gpt on all of your disk which you want to add in zfs
-#STEP 2 :installation of zfs on the live/cd
+
+#STEP 2 : installation of zfs on the live/cd
 We choose raidz2 but you can take whatever you want but if do mirror you have to choose in the kernel which it should took for the boot ...
 ```
 sudo su
@@ -26,7 +29,7 @@ zpool create -o ashift=12 -O atime=off -O compression=lz4 -O normalization=formD
 zfs create -V 10G t5500/tmp
 
 ```
-#STEP 3 :Launch ubuntu installer
+#STEP 3 : Launch ubuntu installer
 It's on your Desktop make sure to choose **"something else"** in **installation type**
 When you will see all the drive you just have to scroll down and select zd0 add a new partition table then you can clic on zd0p1 and clic on "+", Select EXT4 and mountpoint=/ In the Bootloader dropdown, select "/dev/zd0" Press "Install Now"
 #Copy your Ubuntu image to the ZFS filesystem
@@ -37,7 +40,7 @@ zfs create t5500/ROOT
 zfs create t5500/ROOT/ubuntu
 # rsync -avPX /mnt/. /t5500/ROOT/ubuntu/.
 ```
-#STEP 4 :Mount the filesystem and change the grub parameter
+#STEP 4 : Mount the filesystem and change the grub parameter
 ```
 for d in proc sys dev; do mount --bind /$d /t5500/ROOT/ubuntu/$d; done
 # chroot /t5500/ROOT/ubuntu
@@ -46,7 +49,7 @@ apt-get update
 apt-get install zfs-initramfs
 # nano  /etc/default/grub       ## add Find GRUB_CMDLINE_LINUX= and add "boot=zfs rpool=t5500 bootfs=t5500/ROOT/ubuntu"
 ```
-#STEP 5 :Prepare the grub partition
+#STEP 5 : Prepare the grub partition
 We need to link the partition with device because if we don't the grub won't see the partition and ***you have to do it on all of your disk***
 ***Be careful with the links (ln) if you failed one use unlink /dev/deviceWhichFailed***
 ```
@@ -58,7 +61,7 @@ ln -sf /dev/ata-TOSHIBA_DT01ACA200_46GR399KAS-part1 /dev/ata-TOSHIBA_DT01ACA200_
 #***do it on all of your disk ***
 # grub-install /dev/disk/by-id/ata-TOSHIBA_DT01ACA200_46GR399KAS
 ```
-#STEP 6 :Set Mountpoint and reboot
+#STEP 6 : Set Mountpoint and reboot
 ```
 exit
 umount -R /t5500/ROOT/ubuntu-1
@@ -68,7 +71,7 @@ umount /mnt
 zpool export t5500
 # reboot
 ```
-#STEP 7 :Almost finish just a few commands
+#STEP 7 : Almost finish just a few commands
 After your reboot on the system you just have to update the system and make a new a snapshot if you need to recover you can use zpool rollback t5500/@nameOfYourSnapshot
 To make a list of all your snapshot : zfs list -t snapshot
 ```
