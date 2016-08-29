@@ -68,7 +68,7 @@ zpool export alexandria
 ```
 #last commands
 after your reboot on the system you just have to do this to have any snapshot to recover and update the system
-
+```
 sudo zfs snapshot alexandria/ROOT/ubuntu-1@post-reboot
 sudo zfs destroy alexandria/ubuntu-temp
 #***do this for each partition you have so the partition with his disk***
@@ -77,3 +77,4 @@ sudo apt-get update
 sudo apt-get dist-upgrade
 #if you got an error please check if the links are correct
 sudo zfs snapshot alexandria/ROOT/ubuntu-1@post-reboot-updates
+```
