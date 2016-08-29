@@ -32,18 +32,18 @@ When you will see all the drive you just have to scroll down and select zd0 add 
 ***Create all of the dataset you need before the rsync***
 ```
 mount /dev/zd0p1 /mnt
-zfs create alexandria/ROOT
-zfs create alexandria/ROOT/ubuntu
+zfs create t5500/ROOT
+zfs create t5500/ROOT/ubuntu
 # rsync -avPX /mnt/. /t5500/ROOT/ubuntu/.
 ```
 #Mount the filesystem and change the grub parameter
 ```
 for d in proc sys dev; do mount --bind /$d /t5500/ROOT/ubuntu/$d; done
-# chroot /alexandria/ROOT/ubuntu
+# chroot /t5500/ROOT/ubuntu
 echo "nameserver 8.8.8.8" | tee -a /etc/resolv.conf
 apt-get update
 apt-get install zfs-initramfs
-# nano  /etc/default/grub       ## add Find GRUB_CMDLINE_LINUX= and add "boot=zfs rpool=alexandria bootfs=alexandria/ROOT/ubuntu"
+# nano  /etc/default/grub       ## add Find GRUB_CMDLINE_LINUX= and add "boot=zfs rpool=t5500 bootfs=t5500/ROOT/ubuntu"
 ```
 #Prepare the grub partition
 we need to link the partition with device because if we don't the grub won't see the partition and ***you have to do it on all of your disk***
@@ -60,22 +60,43 @@ ln -sf /dev/ata-TOSHIBA_DT01ACA200_46GR399KAS-part1 /dev/ata-TOSHIBA_DT01ACA200_
 #Set Mountpoint and reboot
 ```
 exit
-umount -R /alexandria/ROOT/ubuntu-1
-zfs set mountpoint=/ alexandria/ROOT/ubuntu-1
-zfs snapshot alexandria/ROOT/ubuntu-1@pre-reboot
+umount -R /t5500/ROOT/ubuntu-1
+zfs set mountpoint=/ t5500/ROOT/ubuntu-1
+zfs snapshot t5500/ROOT/ubuntu-1@pre-reboot
 umount /mnt
-zpool export alexandria
+zpool export t5500
 # reboot
 ```
-#last commands
-after your reboot on the system you just have to do this to have any snapshot to recover and update the system
+#Almost finish just a few commands
+after your reboot on the system you just have to update the system and make a new a snapshot if you need to recover you can use zpool rollback t5500/@nameOfYourSnapshot
+To make a list of all your snapshot : zfs list -t snapshot
 ```
-sudo zfs snapshot alexandria/ROOT/ubuntu-1@post-reboot
-sudo zfs destroy alexandria/ubuntu-temp
+sudo zfs snapshot t5500/ROOT/ubuntu-1@post-reboot
+sudo zfs destroy t5500/ubuntu-temp
 #***do this for each partition you have so the partition with his disk***
 ln -sf /dev/ata-TOSHIBA_DT01ACA200_46GR399KAS-part1 /dev/ata-TOSHIBA_DT01ACA200_46GR399KAS
 sudo apt-get update
 sudo apt-get dist-upgrade
 #if you got an error please check if the links are correct
-sudo zfs snapshot alexandria/ROOT/ubuntu-1@post-reboot-updates
+sudo zfs snapshot t5500/ROOT/ubuntu-1@post-reboot-updates
+zpool scrub t5500
 ```
+#TROUBLESHOT
+##apt-get update failed streamcli
+Make sure to do 
+```
+sudo apt-get upgrade
+sudo apt-get update
+```
+###grub-probe:error:failed to get canonical path of /cow.
+your links isn't correct so you can unlink them and recreate again
+```
+ln -sf /dev/diskA-part1 /dev/diskA
+ln -sf /dev/diskB-part1 /dev/diskB
+ln -sf /dev/diskC-part1 /dev/diskC
+update-grub
+grub-install /dev/disk/by-id/diskA
+grub-install /dev/disk/by-id/diskB
+grub-install /dev/disk/by-id/diskC
+```
+###
