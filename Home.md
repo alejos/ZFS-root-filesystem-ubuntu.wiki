@@ -36,7 +36,7 @@ zfs create alexandria/ROOT
 zfs create alexandria/ROOT/ubuntu
 # rsync -avPX /mnt/. /t5500/ROOT/ubuntu/.
 ```
-#mount zfs
+#Mount the filesystem and change the grub parameter
 ```
 for d in proc sys dev; do mount --bind /$d /t5500/ROOT/ubuntu/$d; done
 # chroot /alexandria/ROOT/ubuntu
@@ -45,8 +45,9 @@ apt-get update
 apt-get install zfs-initramfs
 # nano  /etc/default/grub       ## add Find GRUB_CMDLINE_LINUX= and add "boot=zfs rpool=alexandria bootfs=alexandria/ROOT/ubuntu"
 ```
-#prepare the grub partition
+#Prepare the grub partition
 we need to link the partition with device because if we don't the grub won't see the partition and ***you have to do it on all of your disk***
+***Be careful with the links (ln) if you failed one use unlink /dev/deviceWhichFailed***
 ```
 #***do it on all of your disk***
 sgdisk -a1 -n2:512:100M -t2:EF02 /dev/disk/by-id/ata-TOSHIBA_DT01ACA200_46GR399KAS
