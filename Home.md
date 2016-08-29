@@ -26,7 +26,7 @@ zpool create -o ashift=12 -O atime=off -O compression=lz4 -O normalization=formD
 zfs create -V 10G t5500/tmp
 
 ```
-#Launch ubuntu installer
+#STEP 3 :Launch ubuntu installer
 It's on your Desktop make sure to choose **"something else"** in **installation type**
 When you will see all the drive you just have to scroll down and select zd0 add a new partition table then you can clic on zd0p1 and clic on "+", Select EXT4 and mountpoint=/ In the Bootloader dropdown, select "/dev/zd0" Press "Install Now"
 #Copy your Ubuntu image to the ZFS filesystem
@@ -37,7 +37,7 @@ zfs create t5500/ROOT
 zfs create t5500/ROOT/ubuntu
 # rsync -avPX /mnt/. /t5500/ROOT/ubuntu/.
 ```
-#Mount the filesystem and change the grub parameter
+#STEP 4 :Mount the filesystem and change the grub parameter
 ```
 for d in proc sys dev; do mount --bind /$d /t5500/ROOT/ubuntu/$d; done
 # chroot /t5500/ROOT/ubuntu
@@ -46,7 +46,7 @@ apt-get update
 apt-get install zfs-initramfs
 # nano  /etc/default/grub       ## add Find GRUB_CMDLINE_LINUX= and add "boot=zfs rpool=t5500 bootfs=t5500/ROOT/ubuntu"
 ```
-#Prepare the grub partition
+#STEP 5 :Prepare the grub partition
 We need to link the partition with device because if we don't the grub won't see the partition and ***you have to do it on all of your disk***
 ***Be careful with the links (ln) if you failed one use unlink /dev/deviceWhichFailed***
 ```
@@ -58,7 +58,7 @@ ln -sf /dev/ata-TOSHIBA_DT01ACA200_46GR399KAS-part1 /dev/ata-TOSHIBA_DT01ACA200_
 #***do it on all of your disk ***
 # grub-install /dev/disk/by-id/ata-TOSHIBA_DT01ACA200_46GR399KAS
 ```
-#Set Mountpoint and reboot
+#STEP 6 :Set Mountpoint and reboot
 ```
 exit
 umount -R /t5500/ROOT/ubuntu-1
@@ -68,7 +68,7 @@ umount /mnt
 zpool export t5500
 # reboot
 ```
-#Almost finish just a few commands
+#STEP 7 :Almost finish just a few commands
 After your reboot on the system you just have to update the system and make a new a snapshot if you need to recover you can use zpool rollback t5500/@nameOfYourSnapshot
 To make a list of all your snapshot : zfs list -t snapshot
 ```
