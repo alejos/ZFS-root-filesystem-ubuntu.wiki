@@ -4,9 +4,9 @@ Welcome to the ZFS-root-filesystem-ubuntu wiki!
 * 16Gb+ drive that is or can be completely wiped
 * 4GB memory recommended
 #Sources
-Before read this we use the wiki of https://github.com/zfsonlinux/pkg-zfs/wiki/HOWTO-install-Ubuntu-16.04-to-a-Whole-Disk-Native-ZFS-Root-Filesystem-using-Ubiquity-GUI-installer/
-but we just add the difference we got from the original and what we change
-
+We use this wiki as reference 
+https://github.com/zfsonlinux/pkg-zfs/wiki/HOWTO-install-Ubuntu-16.04-to-a-Whole-Disk-Native-ZFS-Root-Filesystem-using-Ubiquity-GUI-installer/
+but we use 3-5 disk for this tutoriel
 #STEP 0 :Check before installation
 When you do "sudo apt-get update" you have problem with streamcli you have to do this in cli : "sudo apt-get upgrade"
 Do a "rm /dev/disk/by-id/*" to clean the device ID
