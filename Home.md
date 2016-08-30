@@ -9,17 +9,17 @@ We use this wiki as reference
 https://github.com/zfsonlinux/pkg-zfs/wiki/HOWTO-install-Ubuntu-16.04-to-a-Whole-Disk-Native-ZFS-Root-Filesystem-using-Ubiquity-GUI-installer/
 but we use 5 disk for this tutoriel
 
-#STEP 0 : Check before installation
-When you do "sudo apt-get update" you have problem with streamcli you have to do this in cli : "sudo apt-get upgrade"
-Do a "rm /dev/disk/by-id/*" to clean the device ID
-Make sure to install "gparted" and make a refresh to reload the device ID
-you can check with ls /dev/disk/by-id/ -la
+#STEP 0 : Check this before installation
+**Do "sudo apt-get update" if you have a problem with streamcli you have to do this in cli : "sudo apt-get upgrade"
+**Do a "rm /dev/disk/by-id/*" to clean the device ID
+**Make sure to install "gparted" and make a refresh to reload the device ID (you can check with ls /dev/disk/by-id/ -la)
 
 #STEP 1 : Prepare The Install Environment
 Launch gparted and create a new partition table and choose gpt on all of your disk which you want to add in zfs
 
 #STEP 2 : Installation of zfs on the live/cd
-We choose raidz2 but you can take whatever you want but if do mirror you have to choose in the kernel which it should took for the boot ...
+We choose raidz2 but you can take whatever you want but if you do a mirror you have to choose which boot into the kernel ...
+Create the pool with ID (ls /dev/disk/by-id/ -la)
 ```
 sudo su
 apt-add-repository universe
@@ -30,7 +30,7 @@ zpool create -o ashift=12 -O atime=off -O compression=lz4 -O normalization=formD
 zfs create -V 10G t5500/tmp
 
 ```
-#STEP 3 : Launch ubuntu installer
+#STEP 3 : start ubuntu installer
 It's on your Desktop make sure to choose **"something else"** in **installation type**
 When you will see all the drive you just have to scroll down and select zd0 add a new partition table then you can clic on zd0p1 and clic on "+", Select EXT4 and mountpoint=/ In the Bootloader dropdown, select "/dev/zd0" Press "Install Now"
 #Copy your Ubuntu image to the ZFS filesystem
