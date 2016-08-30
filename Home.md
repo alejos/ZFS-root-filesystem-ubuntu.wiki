@@ -85,7 +85,9 @@ sudo apt-get dist-upgrade
 #If you got an error please check if the links are correct
 sudo zfs snapshot t5500/ROOT/ubuntu-1@post-reboot-updates
 zpool scrub t5500
+reboot
 ```
+Now you have finish the tutoriel
 #TROUBLESHOT
 ##apt-get update failed streamcli
 Make sure to do 
@@ -93,7 +95,7 @@ Make sure to do
 sudo apt-get upgrade
 sudo apt-get update
 ```
-###grub-probe:error:failed to get canonical path of /cow.
+##grub-probe:error:failed to get canonical path of /cow.
 Your links isn't correct so you can unlink them and recreate again
 ```
 ln -sf /dev/diskA-part1 /dev/diskA
@@ -104,4 +106,4 @@ grub-install /dev/disk/by-id/diskA
 grub-install /dev/disk/by-id/diskB
 grub-install /dev/disk/by-id/diskC
 ```
-###
+##
