@@ -1,9 +1,8 @@
 Welcome to the ZFS-root-filesystem-ubuntu wiki!
 # System Requirements
 * 64-bit Ubuntu 16.04 boot/install CD/USB/DVD, full installer not server, netboot or alternative
-* 16Gb+ drive that is or can be completely wiped
+* 5disk*2TB completely wiped
 * 4GB memory recommended
-* 5disk*2TB
 
 #Sources
 We use this wiki as reference 
