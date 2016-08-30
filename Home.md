@@ -54,7 +54,7 @@ We need to link the partition with device because if we don't the grub won't see
 ***Be careful with the links (ln) if you failed one use unlink /dev/deviceWhichFailed***
 ```
 #***Do it on all of your disk***
-sgdisk -a1 -n2:512:100M -t2:EF02 /dev/disk/by-id/ata-TOSHIBA_DT01ACA200_46GR399KAS
+sgdisk -a1 -n2:512:2047 -t2:EF02 /dev/disk/by-id/ata-TOSHIBA_DT01ACA200_46GR399KAS
 #***Do this for each partition you have so the partition link to his disk***
 ln -sf /dev/ata-TOSHIBA_DT01ACA200_46GR399KAS-part1 /dev/ata-TOSHIBA_DT01ACA200_46GR399KAS
 # update-grub
