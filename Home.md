@@ -88,7 +88,7 @@ zpool scrub t5500
 reboot
 ```
 Now you have finish the tutoriel
-#TROUBLESHOT
+#[TROUBLESHOT]
 ##grub patch
 https://launchpad.net/~cyphermox/+archive/ubuntu/ppa
 sudo add-apt-repository ppa:cyphermox/ppa
