@@ -89,7 +89,7 @@ reboot
 ```
 Now you have finish the tutoriel
 #TROUBLESHOT
-##grub problem
+##grub patch
 https://launchpad.net/~cyphermox/+archive/ubuntu/ppa
 ##apt-get update failed streamcli
 Make sure to do 
