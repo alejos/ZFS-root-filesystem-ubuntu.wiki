@@ -91,6 +91,8 @@ Now you have finish the tutoriel
 #TROUBLESHOT
 ##grub patch
 https://launchpad.net/~cyphermox/+archive/ubuntu/ppa
+sudo add-apt-repository ppa:cyphermox/ppa
+sudo apt-get update
 ##apt-get update failed streamcli
 Make sure to do 
 ```
