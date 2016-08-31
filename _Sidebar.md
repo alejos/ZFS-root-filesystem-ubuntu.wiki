@@ -1,2 +1,2 @@
 [GitHub](https://github.com/)
-[GitHub][#troubleshot]
+[GitHub](#troubleshot)
