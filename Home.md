@@ -109,7 +109,7 @@ to disable Network Manager on Ubuntu :
 managed=false
 ```
 then you can change the network configuration in "/etc/network/interface"
-```
+
 ##apt-get update failed streamcli
 Make sure to do 
 ```
