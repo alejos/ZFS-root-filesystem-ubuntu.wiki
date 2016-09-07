@@ -95,6 +95,21 @@ https://launchpad.net/~cyphermox/+archive/ubuntu/ppa
 sudo add-apt-repository ppa:cyphermox/ppa
 sudo apt-get update
 ```
+##Network-manager
+before to this commands please check if your are using network-manager
+```
+"nmcli dev status"
+```
+to disable Network Manager on Ubuntu :
+```
+"sudo stop network-manager"
+"echo "manual" | sudo tee /etc/init/network-manager.override"
+"sudo vim /etc/NetworkManager/NetworkManager.conf"
+[ifupdown]
+managed=false
+```
+then you can change the network configuration in "/etc/network/interface"
+```
 ##apt-get update failed streamcli
 Make sure to do 
 ```
