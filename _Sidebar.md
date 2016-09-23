@@ -5,6 +5,9 @@
 [Installation of zfs](#install)
 
 [Prepare the grub partition](#prepareGrub)
+
 [](#)
+
 [](#)
+
 [Troubleshot](#troubleshot)
