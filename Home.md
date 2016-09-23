@@ -1,10 +1,10 @@
 Welcome to the ZFS-root-filesystem-ubuntu wiki!
-# System Requirements
+# <a name="requis">System Requirements</a>
 * 64-bit Ubuntu 16.04 boot/install CD/USB/DVD, full installer not server, netboot or alternative
 * 5disk*2TB completely wiped
 * 4GB memory recommended
 
-#Sources
+#<a name="sources">Sources</a>
 We use this wiki as reference 
 https://github.com/zfsonlinux/pkg-zfs/wiki/HOWTO-install-Ubuntu-16.04-to-a-Whole-Disk-Native-ZFS-Root-Filesystem-using-Ubiquity-GUI-installer/
 but we use 5 disk for this tutoriel
@@ -17,7 +17,7 @@ but we use 5 disk for this tutoriel
 #STEP 1 : Prepare The Install Environment
 Launch gparted and create a new partition table and choose gpt on all of your disk which you want to add in zfs
 
-#STEP 2 : Installation of zfs on the live/cd
+#<a name="install">STEP 2 : Installation of zfs on the live/cd</a>
 We choose raidz2 but you can take whatever you want but if you do a mirror you have to choose which boot into the kernel ...
 Create the pool with ID (ls /dev/disk/by-id/ -la)
 ```
@@ -50,7 +50,7 @@ apt-get update
 apt-get install zfs-initramfs
 # nano  /etc/default/grub       ## add Find GRUB_CMDLINE_LINUX= and add "boot=zfs rpool=t5500 bootfs=t5500/ROOT/ubuntu"
 ```
-#STEP 5 : Prepare the grub partition
+#<a name="prepareGrub">STEP 5 : Prepare the grub partition</a>
 We need to link the partition with device because if we don't the grub won't see the partition and ***you have to do it on all of your disk***
 ***Be careful with the links (ln) if you failed one use unlink /dev/deviceWhichFailed***
 ```
