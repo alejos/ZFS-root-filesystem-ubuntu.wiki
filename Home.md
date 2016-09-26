@@ -65,9 +65,9 @@ ln -sf /dev/ata-TOSHIBA_DT01ACA200_46GR399KAS-part1 /dev/ata-TOSHIBA_DT01ACA200_
 #STEP 6 : Set Mountpoint and reboot
 ```
 exit
-umount -R /t5500/ROOT/ubuntu-1
-zfs set mountpoint=/ t5500/ROOT/ubuntu-1
-zfs snapshot t5500/ROOT/ubuntu-1@pre-reboot
+umount -R /t5500/ROOT/ubuntu
+zfs set mountpoint=/ t5500/ROOT/ubuntu
+zfs snapshot t5500/ROOT/ubuntu@pre-reboot
 umount /mnt
 zpool export t5500
 # reboot
