@@ -77,7 +77,7 @@ After your reboot on the system you just have to update the system and make a ne
 To make a list of all your snapshot : zfs list -t snapshot
 ```
 sudo zfs snapshot t5500/ROOT/ubuntu@post-reboot
-sudo zfs destroy t5500/ubuntu-temp
+sudo zfs destroy t5500/tmp
 #***Do this for each partition you have so the partition with his disk***
 ln -sf /dev/ata-TOSHIBA_DT01ACA200_46GR399KAS-part1 /dev/ata-TOSHIBA_DT01ACA200_46GR399KAS
 sudo apt-get update
