@@ -34,7 +34,7 @@ zfs create -V 10G t5500/tmp
 It's on your Desktop make sure to choose **"something else"** in **installation type.**
 When you will see all the drive you just have to scroll down and select zd0 add a new partition table then you can clic on zd0p1 and clic on "+", Select EXT4 and mountpoint=/ In the Bootloader dropdown, select "/dev/zd0" Press "Install Now"
 #Copy your Ubuntu image to the ZFS filesystem
-***Create all of the dataset you need before the rsync***
+***Create all the dataset you need before the rsync***
 ```
 mount /dev/zd0p1 /mnt
 zfs create t5500/ROOT
