@@ -76,14 +76,14 @@ zpool export t5500
 After your reboot on the system you just have to update the system and make a new a snapshot if you need to recover you can use zpool rollback t5500/@nameOfYourSnapshot
 To make a list of all your snapshot : zfs list -t snapshot
 ```
-sudo zfs snapshot t5500/ROOT/ubuntu-1@post-reboot
+sudo zfs snapshot t5500/ROOT/ubuntu@post-reboot
 sudo zfs destroy t5500/ubuntu-temp
 #***Do this for each partition you have so the partition with his disk***
 ln -sf /dev/ata-TOSHIBA_DT01ACA200_46GR399KAS-part1 /dev/ata-TOSHIBA_DT01ACA200_46GR399KAS
 sudo apt-get update
 sudo apt-get dist-upgrade
 #If you got an error please check if the links are correct
-sudo zfs snapshot t5500/ROOT/ubuntu-1@post-reboot-updates
+sudo zfs snapshot t5500/ROOT/ubuntu@post-reboot-updates
 zpool scrub t5500
 reboot
 ```
