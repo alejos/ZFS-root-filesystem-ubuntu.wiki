@@ -107,6 +107,11 @@ to disable Network Manager on Ubuntu :
 "sudo vim /etc/NetworkManager/NetworkManager.conf"
 [ifupdown]
 managed=false
+--------------------------------------------------------------------------------
+```
+OR you can just remove it and just remove the /etc/resolv.conf files then you can create a new /etc/resolv.conf and add you dnsserver like this
+```
+nameserver 8.8.8.8
 ```
 then you can change the network configuration in "/etc/network/interface"
 
