@@ -140,9 +140,6 @@ grub-install /dev/disk/by-id/diskC
 
 ```
 Solution :
-
 chmod g+w /var/cache/app-info/xapian/default -R
-
-##
 
 
