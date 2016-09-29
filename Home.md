@@ -135,3 +135,14 @@ grub-install /dev/disk/by-id/diskB
 grub-install /dev/disk/by-id/diskC
 ```
 ##
+
+##** (appstreamcli:7091): CRITICAL **: Error while moving old database out of the way. 
+
+```
+Solution :
+
+chmod g+w /var/cache/app-info/xapian/default -R
+
+##
+
+
