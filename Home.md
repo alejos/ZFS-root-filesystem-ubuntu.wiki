@@ -7,7 +7,7 @@ Welcome to the ZFS-root-filesystem-ubuntu wiki!
 #<a name="sources">Sources</a>
 We use this wiki as reference 
 https://github.com/zfsonlinux/pkg-zfs/wiki/HOWTO-install-Ubuntu-16.04-to-a-Whole-Disk-Native-ZFS-Root-Filesystem-using-Ubiquity-GUI-installer/
-but we use 5 disk for this tutoriel
+but we use 5 disk to do Raid6 for this tutoriel 
 
 #<a name="checkBeforeInstall">STEP 0 : Check this before installation</a>
 **Do "sudo apt-get update" if you have a problem with streamcli you have to do this in cli : "sudo apt-get upgrade"
