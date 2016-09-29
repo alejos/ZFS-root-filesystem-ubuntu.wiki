@@ -33,6 +33,7 @@ zfs create -V 10G t5500/tmp
 #<a name="UbuntuGUI">STEP 3 : start ubuntu installer</a>
 It's on your Desktop make sure to choose **"something else"** in **installation type.**
 When you will see all the drive you just have to scroll down and select zd0 add a new partition table then you can clic on zd0p1 and clic on "+", Select EXT4 and mountpoint=/ In the Bootloader dropdown, select "/dev/zd0" Press "Install Now"
+Additional Screens will come up such as timezone and user account creation. Complete these with your information. Eventually you will get an error about the bootloader not being able to be installed. Choose "Continue without a bootloader" At the end of the install select "Continue testing"
 #<a name="copy">Copy your Ubuntu image to the ZFS filesystem</a>
 ***Create all the dataset you need before the rsync***
 ```
