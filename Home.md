@@ -111,7 +111,7 @@ to disable Network Manager on Ubuntu :
 managed=false
 --------------------------------------------------------------------------------
 ```
-OR you can just remove it and just remove the /etc/resolv.conf files then you can create a new /etc/resolv.conf and add you dnsserver like this
+OR you can just remove it and just remove the /etc/resolv.conf Or /run/resolv.conf files then you can create a new /etc/resolv.conf and add you dnsserver like this
 ```
 nameserver 8.8.8.8
 ```
