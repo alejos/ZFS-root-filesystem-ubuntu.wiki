@@ -98,6 +98,13 @@ zpool scrub t5500
 reboot
 ```
 Now you have finish
+#<a name="maintenance">Maintenance</a>
+##Replace Disk
+set offline the defective disk and then replace it
+```
+zpool offline t5500 /dev/disk/by-id/ata-3412451u531058120fa
+zpool replace t5500 /dev/disk/by-id/ata-3412451u531058120fa /dev/disk/by-id/ata-4526234810qw
+```
 #<a name="troubleshot">Troubleshot</a>
 ##grub patch
 https://launchpad.net/~cyphermox/+archive/ubuntu/ppa
