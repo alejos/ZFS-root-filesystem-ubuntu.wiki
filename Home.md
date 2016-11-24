@@ -119,7 +119,7 @@ before to this commands please check if your are using network-manager
 ```
 to disable Network Manager on Ubuntu :
 ```
-"sudo stop network-manager"
+"sudo service network-manager stop"
 "echo "manual" | sudo tee /etc/init/network-manager.override"
 "sudo vim /etc/NetworkManager/NetworkManager.conf"
 [ifupdown]
