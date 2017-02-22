@@ -58,7 +58,7 @@ for d in proc sys dev; do mount --bind /$d /t5500/ROOT/ubuntu/$d; done
 echo "nameserver 8.8.8.8" | tee -a /etc/resolv.conf
 apt-get update
 apt-get install zfs-initramfs
-# nano  /etc/default/grub       ## add Find GRUB_CMDLINE_LINUX= and add "boot=zfs rpool=t5500 bootfs=t5500/ROOT/ubuntu"
+# nano  /etc/default/grub       ## Find GRUB_CMDLINE_LINUX= and add "boot=zfs rpool=t5500 bootfs=t5500/ROOT/ubuntu"
 ```
 #<a name="prepareGrub">STEP 5 : Prepare the grub partition</a>
 We need to link the partition with device because if we don't the grub won't see the partition and ***you have to do it on all of your disk***
