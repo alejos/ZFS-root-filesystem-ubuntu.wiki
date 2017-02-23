@@ -88,14 +88,21 @@ To make a list of all your snapshot : zfs list -t snapshot
 ```
 sudo zfs snapshot t5500/ROOT/ubuntu@post-reboot
 sudo zfs destroy t5500/tmp
-#***Do this for each partition you have so the partition with his disk***
-ln -sf /dev/ata-TOSHIBA_DT01ACA200_46GR399KAS-part1 /dev/ata-TOSHIBA_DT01ACA200_46GR399KAS
-sudo apt-get update
-sudo apt-get dist-upgrade
-#If you got an error please check if the links are correct
+
 sudo zfs snapshot t5500/ROOT/ubuntu@post-reboot-updates
 zpool scrub t5500
+
+#WAIT that scrub finish you can check the process with zpool status and then reboot
 reboot
+
+#If you want to upgrade to 16.10 please follow this instruction
+#***Do this for each partition you have so the partition with his disk***
+
+ln -sf /dev/ata-TOSHIBA_DT01ACA200_46GR399KAS-part1 /dev/ata-TOSHIBA_DT01ACA200_46GR399KAS
+#If you got an error please check if the links are correct
+sudo apt-get update
+sudo apt-get dist-upgrade
+
 ```
 Now you have finish
 #<a name="maintenance">Maintenance</a>
