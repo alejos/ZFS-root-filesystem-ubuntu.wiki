@@ -127,10 +127,7 @@ before to this commands please check if your are using network-manager
 to disable Network Manager on Ubuntu :
 ```
 "sudo service network-manager stop"
-"echo "manual" | sudo tee /etc/init/network-manager.override"
-"sudo vim /etc/NetworkManager/NetworkManager.conf"
-[ifupdown]
-managed=false
+"sudo service network-manager disable"
 --------------------------------------------------------------------------------
 ```
 OR you can just remove it and just remove the /etc/resolv.conf Or /run/resolv.conf files then you can create a new /etc/resolv.conf and add you dnsserver like this
