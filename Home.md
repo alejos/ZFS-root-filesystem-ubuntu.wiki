@@ -66,7 +66,7 @@ We need to link the partition with device because if we don't the grub won't see
 ```
 #***Do it on all of your disk***
 sgdisk -a1 -n2:512:2047 -t2:EF02 /dev/disk/by-id/ata-TOSHIBA_DT01ACA200_46GR399KAS
-#***Do this for each partition you have so the partition link to his disk***
+#***IF YOU HAVE UBUNTU 16.04 please do this for each partition you have so the partition link to his disk***
 ln -sf /dev/ata-TOSHIBA_DT01ACA200_46GR399KAS-part1 /dev/ata-TOSHIBA_DT01ACA200_46GR399KAS
 # update-grub
 #***do it on all of your disk ***
