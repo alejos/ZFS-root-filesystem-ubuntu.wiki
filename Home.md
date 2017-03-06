@@ -121,6 +121,8 @@ ln -sf /dev/ata-WDC_WD5000AAKX-603CA0_WD-WMAYUV189661-part1 /dev/ata-WDC_WD5000A
 
 update-grub
 grub-install /dev/disk/by-id/newdisk
+zpool scrub t5500
+#wait a few seconds, you can check the progression with 'zpool status
 ```
 #<a name="troubleshot">Troubleshot</a>
 ##grub patch
