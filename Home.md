@@ -107,10 +107,20 @@ sudo apt-get dist-upgrade
 Now you have finish
 #<a name="maintenance">Maintenance</a>
 ##Replace Disk
-set offline the defective disk and then replace it
+set offline the defective disk and then replace it, if you want to use the new disk as a bootable disk you have to create a partition and recreate the links then you can install grub
 ```
-zpool offline t5500 /dev/disk/by-id/ata-3412451u531058120fa
-zpool replace t5500 /dev/disk/by-id/ata-3412451u531058120fa /dev/disk/by-id/ata-4526234810qw
+zpool offline t5500 /dev/disk/by-id/oldDisk
+zpool replace t5500 /dev/disk/by-id/OldDisk /dev/disk/by-id/newDisk
+#bootable disk
+#create a partition for grub
+sgdisk -a1 -n2:512:2047 -t2:EF02 /dev/disk/by-id/newDisk
+#***Do this for each partition you have so the partition with his disk, this link is used to install grub on zfs***
+ln -sf /dev/ata-TOSHIBA_DT01ACA200_46GR399KAS-part1 /dev/ata-TOSHIBA_DT01ACA200_46GR399KAS #for example here is my sda disk
+ln -sf /dev/ata-WDC_WD5000AAKS-60Z1A0_WD-WCAWF6072225-part1 /dev/ata-WDC_WD5000AAKS-60Z1A0_WD-WCAWF6072225 #disk B
+ln -sf /dev/ata-WDC_WD5000AAKX-603CA0_WD-WMAYUV189661-part1 /dev/ata-WDC_WD5000AAKX-603CA0_WD-WMAYUV189661 #disk C etc...
+
+update-grub
+grub-install /dev/disk/by-id/newdisk
 ```
 #<a name="troubleshot">Troubleshot</a>
 ##grub patch
