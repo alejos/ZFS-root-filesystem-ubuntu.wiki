@@ -4,7 +4,7 @@ Welcome to the ZFS-root-filesystem-ubuntu wiki!
 * 5disk*2TB completely wiped
 * 4GB memory recommended
 
-#<a name="sources">Sources</a>
+# <a name="sources">Sources</a>
 We use this wiki as reference 
 https://github.com/zfsonlinux/pkg-zfs/wiki/HOWTO-install-Ubuntu-16.04-to-a-Whole-Disk-Native-ZFS-Root-Filesystem-using-Ubiquity-GUI-installer/
 but we use 5x 2TB Hardrive to do Raid6 "raidz2" for this tutorial 
@@ -16,16 +16,16 @@ The Ubiquity installer for 16.04 does not recognize the ZFS filesystem as a usab
 
 It is best practice, to use devices found in "/dev/disk/by-id/", not /dev/ when creating pools. Some prefer to use "wwn-" devices listed in this directory, however not all devices have these identifiers.  Please inventory what you have in your system and use the proper device names as you go along. In the examples below, we'll use 5 disks "/dev/disk/by-id/ata-ST8888888_2000000". 
 
-#<a name="checkBeforeInstall">STEP 0 : Check this before installation</a>
+# <a name="checkBeforeInstall">STEP 0 : Check this before installation</a>
 **Do Boot on your USB ubuntu 16.04 LTS
 **Do "sudo apt-get update" if you have a problem with streamcli you have to do this in cli : "sudo apt-get upgrade"
 **Do a "rm /dev/disk/by-id/*" to clean all the device ID
 **Make sure to install "gparted" and make a refresh to reload the device ID (you can check with ls /dev/disk/by-id/ -la)
 
-#<a name="prepareToInstall">STEP 1 : Prepare The Install Environment</a>
+# <a name="prepareToInstall">STEP 1 : Prepare The Install Environment</a>
 Launch gparted and create a new partition table and choose gpt on all of your disk which you want to add in zfs
 
-#<a name="install">STEP 2 : Installation of zfs on the live/cd</a>
+# <a name="install">STEP 2 : Installation of zfs on the live/cd</a>
 We choose raidz2 but you can take whatever you want but if you do a mirror you have to choose which boot into the kernel ...
 Create the pool with ID (ls /dev/disk/by-id/ -la)
 ```
@@ -38,12 +38,12 @@ zpool create -o ashift=12 -O atime=off -O compression=lz4 -O normalization=formD
 zfs create -V 10G t5500/tmp
 
 ```
-#<a name="UbuntuGUI">STEP 3 : start ubuntu installer</a>
+# <a name="UbuntuGUI">STEP 3 : start ubuntu installer</a>
 It's on your Desktop make sure to choose **"something else"** in **installation type.**
 When you will see all the drive you just have to scroll down and select zd0 add a new partition table then you can clic on zd0p1 and clic on "+", Select EXT4 and mountpoint=/ In the Bootloader dropdown, select "/dev/zd0" Press "Install Now"
 
 Additional Screens will come up such as timezone and user account creation. Complete these with your information. Eventually you will get an error about the bootloader not being able to be installed. Choose "Continue without a bootloader" At the end of the install select "Continue testing"
-#<a name="copy">Copy your Ubuntu image to the ZFS filesystem</a>
+# <a name="copy">Copy your Ubuntu image to the ZFS filesystem</a>
 ***Create all the dataset you need before the rsync***
 ```
 mount /dev/zd0p1 /mnt
@@ -51,7 +51,7 @@ zfs create t5500/ROOT
 zfs create t5500/ROOT/ubuntu
 # rsync -avPX /mnt/. /t5500/ROOT/ubuntu/.
 ```
-#<a name="mount">STEP 4 : Mount the filesystem and change the grub parameter</a>
+# <a name="mount">STEP 4 : Mount the filesystem and change the grub parameter</a>
 ```
 for d in proc sys dev; do mount --bind /$d /t5500/ROOT/ubuntu/$d; done
 # chroot /t5500/ROOT/ubuntu
@@ -60,19 +60,19 @@ apt-get update
 apt-get install zfs-initramfs
 # nano  /etc/default/grub       ## Find GRUB_CMDLINE_LINUX= and add "boot=zfs rpool=t5500 bootfs=t5500/ROOT/ubuntu"
 ```
-#<a name="prepareGrub">STEP 5 : Prepare the grub partition</a>
+# <a name="prepareGrub">STEP 5 : Prepare the grub partition</a>
 We need to link the partition with device because if we don't the grub won't see the partition and ***you have to do it on all of your disk***
 ***Be careful with the links (ln) if you failed one use unlink /dev/deviceWhichFailed***
 ```
-#***Do it on all of your disk***
+# ***Do it on all of your disk***
 sgdisk -a1 -n2:512:2047 -t2:EF02 /dev/disk/by-id/ata-TOSHIBA_DT01ACA200_46GR399KAS
 #***IF YOU HAVE UBUNTU 16.04 please do this for each partition you have so the partition link to his disk***
 ln -sf /dev/ata-TOSHIBA_DT01ACA200_46GR399KAS-part1 /dev/ata-TOSHIBA_DT01ACA200_46GR399KAS
 # update-grub
-#***do it on all of your disk ***
+# ***do it on all of your disk ***
 # grub-install /dev/disk/by-id/ata-TOSHIBA_DT01ACA200_46GR399KAS
 ```
-#<a name="reboot">STEP 6 : Set Mountpoint and reboot
+# <a name="reboot">STEP 6 : Set Mountpoint and reboot
 ```
 exit
 umount -R /t5500/ROOT/ubuntu
@@ -92,29 +92,29 @@ sudo zfs destroy t5500/tmp
 sudo zfs snapshot t5500/ROOT/ubuntu@post-reboot-updates
 zpool scrub t5500
 
-#WAIT that scrub finish you can check the process with zpool status and then reboot
+# WAIT that scrub finish you can check the process with zpool status and then reboot
 reboot
 
-#If you want to upgrade to 16.10 please follow this instruction
-#***Do this for each partition you have so the partition with his disk***
+# If you want to upgrade to 16.10 please follow this instruction
+# ***Do this for each partition you have so the partition with his disk***
 
 ln -sf /dev/ata-TOSHIBA_DT01ACA200_46GR399KAS-part1 /dev/ata-TOSHIBA_DT01ACA200_46GR399KAS
-#If you got an error please check if the links are correct
+# If you got an error please check if the links are correct
 sudo apt-get update
 sudo apt-get dist-upgrade
 
 ```
 Now you have finish
-#<a name="maintenance">Maintenance</a>
-##Replace Disk
+# <a name="maintenance">Maintenance</a>
+## Replace Disk
 set offline the defective disk and then replace it, if you want to use the new disk as a bootable disk you have to create a partition and recreate the links then you can install grub
 ```
 zpool offline t5500 /dev/disk/by-id/oldDisk
 zpool replace t5500 /dev/disk/by-id/OldDisk /dev/disk/by-id/newDisk
-#bootable disk
-#create a partition for grub
+# bootable disk
+# create a partition for grub
 sgdisk -a1 -n2:512:2047 -t2:EF02 /dev/disk/by-id/newDisk
-#***Do this for each partition you have so the partition with his disk, this link is used to install grub on zfs***
+# ***Do this for each partition you have so the partition with his disk, this link is used to install grub on zfs***
 ln -sf /dev/ata-TOSHIBA_DT01ACA200_46GR399KAS-part1 /dev/ata-TOSHIBA_DT01ACA200_46GR399KAS #for example here is my sda disk
 ln -sf /dev/ata-WDC_WD5000AAKS-60Z1A0_WD-WCAWF6072225-part1 /dev/ata-WDC_WD5000AAKS-60Z1A0_WD-WCAWF6072225 #disk B
 ln -sf /dev/ata-WDC_WD5000AAKX-603CA0_WD-WMAYUV189661-part1 /dev/ata-WDC_WD5000AAKX-603CA0_WD-WMAYUV189661 #disk C etc...
@@ -122,16 +122,16 @@ ln -sf /dev/ata-WDC_WD5000AAKX-603CA0_WD-WMAYUV189661-part1 /dev/ata-WDC_WD5000A
 update-grub
 grub-install /dev/disk/by-id/newdisk
 zpool scrub t5500
-#wait a few seconds, you can check the progression with 'zpool status
+# wait a few seconds, you can check the progression with 'zpool status
 ```
-#<a name="troubleshot">Troubleshot</a>
-##grub patch
+# <a name="troubleshot">Troubleshot</a>
+## grub patch
 https://launchpad.net/~cyphermox/+archive/ubuntu/ppa
 ```
 sudo add-apt-repository ppa:cyphermox/ppa
 sudo apt-get update
 ```
-##Network-manager
+## Network-manager
 before to this commands please check if your are using network-manager
 ```
 "nmcli dev status"
@@ -148,13 +148,13 @@ nameserver 8.8.8.8
 ```
 then you can change the network configuration in "/etc/network/interface"
 
-##apt-get update failed streamcli
+## apt-get update failed streamcli
 Make sure to do 
 ```
 sudo apt-get upgrade
 sudo apt-get update
 ```
-##grub-probe:error:failed to get canonical path of /cow.
+## grub-probe:error:failed to get canonical path of /cow.
 Your links isn't correct so you can unlink them and recreate again
 ```
 ln -sf /dev/diskA-part1 /dev/diskA
@@ -167,7 +167,7 @@ grub-install /dev/disk/by-id/diskC
 ```
 ##
 
-##** (appstreamcli:7091): CRITICAL **: Error while moving old database out of the way. 
+## ** (appstreamcli:7091): CRITICAL **: Error while moving old database out of the way. 
 
 ```
 Solution :
