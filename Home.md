@@ -17,9 +17,9 @@ The Ubiquity installer for 16.04 does not recognize the ZFS filesystem as a usab
 It is best practice, to use devices found in "/dev/disk/by-id/", not /dev/ when creating pools. Some prefer to use "wwn-" devices listed in this directory, however not all devices have these identifiers.  Please inventory what you have in your system and use the proper device names as you go along. In the examples below, we'll use 5 disks "/dev/disk/by-id/ata-ST8888888_2000000". 
 
 # <a name="checkBeforeInstall">STEP 0 : Check this before installation</a>
-* **Do Boot on your USB ubuntu 16.04 LTS
-* **Do "sudo apt-get update" if you have a problem with streamcli you have to do this in cli : "sudo apt-get upgrade"
-* **Do a "rm /dev/disk/by-id/*" to clean all the device ID
+* Do Boot on your USB ubuntu 16.04 LTS
+* Do "sudo apt-get update" if you have a problem with streamcli you have to do this in cli : "sudo apt-get upgrade"
+* Do a "rm /dev/disk/by-id/*" to clean all the device ID
 **Make sure to install "gparted" and make a refresh to reload the device ID (you can check with **ls /dev/disk/by-id/ -la**)
 
 # <a name="prepareToInstall">STEP 1 : Prepare The Install Environment</a>
