@@ -20,7 +20,7 @@ It is best practice, to use devices found in "/dev/disk/by-id/", not /dev/ when 
 **Do Boot on your USB ubuntu 16.04 LTS
 **Do "sudo apt-get update" if you have a problem with streamcli you have to do this in cli : "sudo apt-get upgrade"
 **Do a "rm /dev/disk/by-id/*" to clean all the device ID
-**Make sure to install "gparted" and make a refresh to reload the device ID (you can check with ls /dev/disk/by-id/ -la)
+**Make sure to install "gparted" and make a refresh to reload the device ID (you can check with **ls /dev/disk/by-id/ -la**)
 
 # <a name="prepareToInstall">STEP 1 : Prepare The Install Environment</a>
 Launch gparted and create a new partition table and choose gpt on all of your disk which you want to add in zfs
