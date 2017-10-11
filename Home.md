@@ -124,7 +124,7 @@ grub-install /dev/disk/by-id/newdisk
 zpool scrub t5500
 # wait a few seconds, you can check the progression with 'zpool status
 ```
-# <a name="troubleshot">Troubleshot</a>
+# <a name="troubleshot">Troubleshoot</a>
 ## grub patch
 https://launchpad.net/~cyphermox/+archive/ubuntu/ppa
 ```
