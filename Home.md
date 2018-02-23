@@ -32,7 +32,7 @@ Create the pool with ID (ls /dev/disk/by-id/ -la)
 sudo su
 apt-add-repository universe
 apt-get update
-apt-get install zfs-initramfs
+apt-get install -y zfs-initramfs
 zpool create -o ashift=12 -O atime=off -O compression=lz4 -O normalization=formD t5500 raidz2 /dev/disk/by-id/ata-TOSHIBA_DT01ACA200_46GR399KAS /dev/disk/by-id/ata-TOSHIBA_DT01ACA200_46NG799AS /dev/disk/by-id/ata-TOSHIBA_DT01ACA200_46NG599LAS /dev/disk/by-id/ata-TOSHIBA_DT01ACA200_46NG439VS /dev/disk/by-id/ata-TOSHIBA_DT05ACA200_46NG598LAS
 
 zfs create -V 10G t5500/tmp
@@ -57,8 +57,8 @@ for d in proc sys dev; do mount --bind /$d /t5500/ROOT/ubuntu/$d; done
 # chroot /t5500/ROOT/ubuntu
 echo "nameserver 8.8.8.8" | tee -a /etc/resolv.conf
 apt-get update
-apt-get install zfs-initramfs
-# nano  /etc/default/grub       ## Find GRUB_CMDLINE_LINUX= and add "boot=zfs rpool=t5500 bootfs=t5500/ROOT/ubuntu"
+apt-get install -y zfs-initramfs
+# nano /etc/default/grub       ## Find GRUB_CMDLINE_LINUX= and add "boot=zfs rpool=t5500 bootfs=t5500/ROOT/ubuntu"
 ```
 # <a name="prepareGrub">STEP 5 : Prepare the grub partition</a>
 We need to link the partition with device because if we don't the grub won't see the partition and ***you have to do it on all of your disk***
