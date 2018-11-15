@@ -96,11 +96,17 @@ zpool scrub t5500
 
 # WAIT that scrub finish you can check the process with zpool status and then reboot
 reboot
-# ZFS use a ARC fonction which use a lot of memory, we advice everyone to create a swap to reduce the use of the memory, we will use a ZVOL to create the swap we will need (0.5% of the total ram)
+# ZFS use a ARC fonction which use a lot of memory, we advice everyone to create a swap to reduce the use of the memory, we will use a ZVOL to create the swap we will need (0.5% of the total RAM)
 zfs create -V 1G t5500/ROOT/swap
 mkswap /dev/zvol/t5500/ROOT/swap
 swapon /dev/zvol/t5500/ROOT/swap
+#the free command will give the amount of RAM from the computer
 free
+root@adminimt:~# free
+              total        used        free      shared  buff/cache   available
+Mem:        2034864      830664      969032        1660      235168     1058112
+Swap:       1048572           0     1048572
+
 #after you create the swap partition you will need to add the line below to the /etc/fstab
 /dev/zvol/t5500/ROOT/swap none swap defaults 0 0
 
