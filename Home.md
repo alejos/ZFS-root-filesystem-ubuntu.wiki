@@ -84,6 +84,11 @@ umount /mnt
 zpool export t5500
 # reboot
 ```
+If you get an error saying that the pool cannot be exported, run the command below:
+```
+ltrace -f zpool export t5500
+```
+
 # <a name="finish">STEP 7 : Almost finish just a few commands</a>
 After your reboot on the system you just have to update the system and make a new a snapshot if you need to recover you can use zpool rollback t5500/@nameOfYourSnapshot
 To make a list of all your snapshot : zfs list -t snapshot
