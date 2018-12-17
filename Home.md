@@ -58,7 +58,7 @@ for d in proc sys dev; do mount --bind /$d /t5500/ROOT/ubuntu/$d; done
 echo "nameserver 8.8.8.8" | tee -a /etc/resolv.conf
 apt-get update
 apt-get install -y openssh-server
-apt-install net-tools
+apt-get install net-tools
 apt-get install -y zfs-initramfs
 # nano /etc/default/grub       ## Find GRUB_CMDLINE_LINUX= and add "boot=zfs rpool=t5500 bootfs=t5500/ROOT/ubuntu"
 ```
