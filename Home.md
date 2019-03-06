@@ -3,7 +3,7 @@ Welcome to the ZFS-root-filesystem-ubuntu wiki!
 * 64-bit Ubuntu 16.04, 16.10, 17.10,18.04 boot/install CD/USB/DVD, full installer not server, netboot or alternative
 * Need to use Legacy/BIOS we will update it to the EFI soon
 * 5disk*2TB completely wiped
-* 4GB memory recommended
+* 12GB memory or more is recommended but it works for test purpose with 4GB
 
 # <a name="sources">Sources</a>
 We use this wiki as reference 
