@@ -148,7 +148,7 @@ zpool scrub t5500
 # wait a few seconds, you can check the progression with 'zpool status
 ```
 # <a name="troubleshot">Troubleshoot</a>
-## grub patch
+## Grub patch
 https://launchpad.net/~cyphermox/+archive/ubuntu/ppa
 ```
 sudo add-apt-repository ppa:cyphermox/ppa
@@ -183,13 +183,13 @@ nameserver 8.8.8.8
 ```
 then you can change the network configuration in "/etc/network/interface"
 
-## apt-get update failed streamcli
+## Apt-get update failed streamcli
 Make sure to do 
 ```
 sudo apt-get upgrade
 sudo apt-get update
 ```
-## grub-probe:error:failed to get canonical path of /cow.
+## Grub-probe:error:failed to get canonical path of /cow.
 Your links isn't correct so you can unlink them and recreate again
 ```
 ln -sf /dev/diskA-part1 /dev/diskA
