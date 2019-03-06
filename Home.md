@@ -195,6 +195,15 @@ grub-install /dev/disk/by-id/diskC
 ```
 ##
 
+## Chroot
+Please do your network configuration first then follow the steps below
+```
+sudo apt install zfs-initramfs -y
+zpool import -a
+zfs mount -a
+for d in proc sys dev; do mount --bind /$d /t5500/ROOT/ubuntu/$d; done
+chroot /t5500/ROOT/ubuntu
+```
 ## ** (appstreamcli:7091): CRITICAL **: Error while moving old database out of the way. 
 
 ```
