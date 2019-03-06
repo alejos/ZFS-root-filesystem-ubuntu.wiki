@@ -1,6 +1,6 @@
 Welcome to the ZFS-root-filesystem-ubuntu wiki!
 # <a name="requis">System Requirements</a>
-* 64-bit Ubuntu 16.04, 16.10, 17.10,18.04 boot/install CD/USB/DVD, full installer not server, netboot or alternative
+* 64-bit Ubuntu at least 16.04 or newer boot/install CD/USB/DVD, full installer not server, netboot or alternative
 * Need to use Legacy/BIOS we will update it to the EFI soon
 * 5 disks or more completely wiped
 * 12GB memory or more is recommended but it works for test purpose with 4GB
@@ -13,12 +13,12 @@ but we use 5x 2TB Hardrive to do Raid6 "raidz2" for this tutorial
 
 # Strategy
 
-The Ubiquity installer for 16.04 does not recognize the ZFS filesystem as a usable target, however it can be installed to a ZFS Zvol then manually copied to the ZFS filesystem.
+The Ubiquity installer does not recognize the ZFS filesystem as a usable target, however it can be installed to a ZFS Zvol then manually copied to the ZFS filesystem.
 
-It is best practice, to use devices found in "/dev/disk/by-id/", not /dev/ when creating pools. Some prefer to use "wwn-" devices listed in this directory, however not all devices have these identifiers.  Please inventory what you have in your system and use the proper device names as you go along. In the examples below, we'll use 5 disks "/dev/disk/by-id/ata-ST8888888_2000000". 
+The best practice is to use devices found in "/dev/disk/by-id/", not /dev/ when creating pools. Some prefer to use "wwn-" devices listed in this directory, however not all devices have these identifiers.  Please inventory what you have in your system and use the proper device names as you go along. In the examples below, we'll use 5 disks "/dev/disk/by-id/ata-ST8888888_2000000". 
 
 # <a name="checkBeforeInstall">STEP 0 : Check this before installation</a>
-* Do Boot on your USB ubuntu 16.04 LTS
+* Do Boot on your USB ubuntu LTS
 * Do "sudo apt-get update" if you have a problem with streamcli you have to do this in cli : "sudo apt-get upgrade"
 * Do a "rm /dev/disk/by-id/*" to clean all the device ID
 **Make sure to install "gparted" and make a refresh to reload the device ID (you can check with **ls /dev/disk/by-id/ -la**)
@@ -58,7 +58,7 @@ for d in proc sys dev; do mount --bind /$d /t5500/ROOT/ubuntu/$d; done
 # chroot /t5500/ROOT/ubuntu
 echo "nameserver 8.8.8.8" | tee -a /etc/resolv.conf
 apt-get update
-apt-get install -y openssh-server
+apt-get install -y openssh-server ##You can add your ssh keys into ***/root/.ssh/authorized_keys***
 apt-get install net-tools
 apt-get install -y zfs-initramfs
 # nano /etc/default/grub       ## Find GRUB_CMDLINE_LINUX= and add "boot=zfs rpool=t5500 bootfs=t5500/ROOT/ubuntu"
@@ -70,7 +70,7 @@ We need to link the partition with device because if we don't the grub won't see
 # ***Do it on all of your disk***
 sgdisk -a1 -n2:512:2047 -t2:EF02 /dev/disk/by-id/ata-TOSHIBA_DT01ACA200_46GR399KAS
 #***IF YOU HAVE UBUNTU 16.04 please do this for each partition you have so the partition link to his disk***
-#***IF YOU HAVE UBUNTU 17.10 you don't need to do the links on each partition go directly to update-grub***
+#***IF YOU HAVE UBUNTU newer version you don't need to do the links on each partition go directly to update-grub***
 ln -sf /dev/ata-TOSHIBA_DT01ACA200_46GR399KAS-part1 /dev/ata-TOSHIBA_DT01ACA200_46GR399KAS
 # update-grub
 # ***do it on all of your disk ***
@@ -163,6 +163,11 @@ to disable Network Manager on Ubuntu :
 "sudo service network-manager stop"
 "sudo service network-manager disable"
 
+```
+For ubuntu 18.04.2
+```
+sudo systemctl stop NetworkManager
+sudo systemctl disable NetworkManager
 ```
 Remove Network Manager 
 ```
