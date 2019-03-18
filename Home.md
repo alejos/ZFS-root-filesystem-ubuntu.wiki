@@ -207,10 +207,18 @@ Please do your network configuration first then follow the steps below
 ```
 sudo apt install zfs-initramfs -y
 zpool import -a
+zfs set mountpoint=/t5500/ROOT/ubuntu t5500/ROOT/ubuntu
 zfs mount -a
 for d in proc sys dev; do mount --bind /$d /t5500/ROOT/ubuntu/$d; done
 chroot /t5500/ROOT/ubuntu
+#when you have finished follow those commands
+exit
+umount -R /t5500/ROOT/ubuntu
+zfs set mountpoint=/ t5500/ROOT/ubuntu
+zpool export t5500
+reboot
 ```
+
 ## ** (appstreamcli:7091): CRITICAL **: Error while moving old database out of the way. 
 
 ```
