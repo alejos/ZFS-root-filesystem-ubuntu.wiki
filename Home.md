@@ -19,6 +19,7 @@ The best practice is to use devices found in "/dev/disk/by-id/", not /dev/ when 
 
 # <a name="checkBeforeInstall">STEP 0 : Check this before installation</a>
 * Do Boot on your USB ubuntu LTS
+* For server installation set your IP manually and Remove NetworkManager
 * Do "sudo apt-get update" if you have a problem with streamcli you have to do this in cli : "sudo apt-get upgrade"
 * Do a "rm /dev/disk/by-id/*" to clean all the device ID
 **Make sure to install "gparted" and make a refresh to reload the device ID (you can check with **ls /dev/disk/by-id/ -la**)
