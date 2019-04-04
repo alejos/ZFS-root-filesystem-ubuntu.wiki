@@ -179,6 +179,8 @@ Remove Network Manager
 "Configure your network manually"
 
 ```
+Resolv.conf reset at each reboot
+```
 If your resolv.conf file is reset for each reboot please feel free to follow this procedure
 
 sudo rm -f /etc/resolv.conf
