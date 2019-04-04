@@ -60,6 +60,7 @@ for d in proc sys dev; do mount --bind /$d /t5500/ROOT/ubuntu/$d; done
 echo "nameserver 8.8.8.8" | tee -a /etc/resolv.conf
 apt-get update
 apt-get install -y openssh-server 
+apt-get install vim -y 
 ## You can add your ssh keys into ***/root/.ssh/authorized_keys***
 apt-get install net-tools
 apt-get install -y zfs-initramfs
