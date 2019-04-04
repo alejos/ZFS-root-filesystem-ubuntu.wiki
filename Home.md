@@ -177,6 +177,29 @@ Remove Network Manager
 "systemclt disable networkmanager.service"
 "apt remove --purge network-manager"
 "Configure your network manually"
+
+```
+If your resolv.conf file is reset for each reboot please feel free to follow this procedure
+
+sudo rm -f /etc/resolv.conf
+sudo ln -s /run/systemd/resolve/resolv.conf /etc/resolv.conf
+
+edit nano /etc/systemd/resolved.conf, adding your desired DNS server:
+
+change this:
+[Resolve]
+#DNS=
+
+to this (but use the one you want - this is an example):
+[Resolve]
+DNS=192.168.1.152
+
+after that, restart the service:
+service systemd-resolved restart
+then reboot
+
+```
+
 ```
 OR you can just remove it and just remove the /etc/resolv.conf Or /run/resolv.conf files then you can create a new /etc/resolv.conf and add you dnsserver like this
 ```
