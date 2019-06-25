@@ -63,6 +63,7 @@ apt-get install -y openssh-server
 apt-get install vim -y 
 ## You can add your ssh keys into ***/root/.ssh/authorized_keys***
 apt-get install net-tools
+apt remove network-manager -y ## IF you want to use static IP or Bonding
 apt-get install -y zfs-initramfs
 # nano /etc/default/grub       ## Find GRUB_CMDLINE_LINUX= and add "boot=zfs rpool=t5500 bootfs=t5500/ROOT/ubuntu"
 ```
