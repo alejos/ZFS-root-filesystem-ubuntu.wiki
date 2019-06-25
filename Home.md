@@ -57,7 +57,7 @@ zfs create t5500/ROOT/ubuntu
 ```
 for d in proc sys dev; do mount --bind /$d /t5500/ROOT/ubuntu/$d; done
 # chroot /t5500/ROOT/ubuntu
-echo "nameserver 8.8.8.8" | tee -a /etc/resolv.conf
+echo "nameserver 128.178.15.229" | tee -a /etc/resolv.conf
 apt-get update
 apt-get install -y openssh-server 
 apt-get install vim -y 
