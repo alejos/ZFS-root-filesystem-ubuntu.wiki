@@ -38,6 +38,9 @@ apt-get install -y zfs-initramfs
 ## If you have small disk or if you'll need to change your disk for a bigger one, add -o autoexpand=on in the line below ##
 zpool create -o ashift=12 -O atime=off -O compression=lz4 -O normalization=formD t5500 raidz2 /dev/disk/by-id/ata-TOSHIBA_DT01ACA200_46GR399KAS /dev/disk/by-id/ata-TOSHIBA_DT01ACA200_46NG799AS /dev/disk/by-id/ata-TOSHIBA_DT01ACA200_46NG599LAS /dev/disk/by-id/ata-TOSHIBA_DT01ACA200_46NG439VS /dev/disk/by-id/ata-TOSHIBA_DT05ACA200_46NG598LAS
 
+## If you want to install a spare disk ##
+zpool add tank spare /dev/disk/by-id/*disk_id*
+
 zfs create -V 10G t5500/tmp
 
 ```
