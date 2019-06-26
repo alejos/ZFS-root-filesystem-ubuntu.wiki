@@ -13,5 +13,3 @@
 [Maintenance](#maintenance)
 
 [Troubleshot](#troubleshot)
-
-[Spare-disk](#spare)
