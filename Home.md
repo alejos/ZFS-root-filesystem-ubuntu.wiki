@@ -44,7 +44,7 @@ zfs create -V 10G t5500/tmp
 ```
 
 ### If you need to install a spare disk
-[Spare-disk](#spare)
+[Click here for add a spare disk](#spare)
 
 # <a name="UbuntuGUI">STEP 3 : start ubuntu installer</a>
 It's on your Desktop make sure to choose **"something else"** in **installation type.**
