@@ -159,7 +159,7 @@ https://launchpad.net/~cyphermox/+archive/ubuntu/ppa
 sudo add-apt-repository ppa:cyphermox/ppa
 sudo apt-get update
 ```
-# Install a spare disk
+## Install a spare disk
 ```
 zpool add tank spare /dev/disk/by-id/*disk_id*
 ```
