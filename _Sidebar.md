@@ -13,3 +13,5 @@
 [Maintenance](#maintenance)
 
 [Troubleshot](#troubleshot)
+
+[Spare-disk](##Install a spare disk)
