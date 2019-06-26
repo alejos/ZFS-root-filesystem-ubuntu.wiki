@@ -14,4 +14,4 @@
 
 [Troubleshot](#troubleshot)
 
-[Spare-disk](## Install a spare disk)
+[Spare-disk](#spare)
