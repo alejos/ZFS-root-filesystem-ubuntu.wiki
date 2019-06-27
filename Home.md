@@ -65,12 +65,9 @@ for d in proc sys dev; do mount --bind /$d /t5500/ROOT/ubuntu/$d; done
 # chroot /t5500/ROOT/ubuntu
 echo "nameserver 8.8.8.8" | tee -a /etc/resolv.conf
 apt-get update
-apt-get install -y openssh-server 
-apt-get install vim -y 
+apt install -y openssh-server vim net-tools zfs-initramfs #if you want to do a <a name="bondingSetup">bonding</a> apt install -y ifenslave
 ## You can add your ssh keys into ***/root/.ssh/authorized_keys***
-apt-get install net-tools
-apt remove network-manager -y ## IF you want to use static IP or Bonding
-apt-get install -y zfs-initramfs
+apt remove network-manager -y ## network is more stable with a setup in /etc/network/interfaces
 # nano /etc/default/grub       ## Find GRUB_CMDLINE_LINUX= and add "boot=zfs rpool=t5500 bootfs=t5500/ROOT/ubuntu"
 ```
 # <a name="prepareGrub">STEP 5 : Prepare the grub partition</a>
@@ -91,9 +88,11 @@ ln -sf /dev/ata-TOSHIBA_DT01ACA200_46GR399KAS-part1 /dev/ata-TOSHIBA_DT01ACA200_
 exit
 umount -R /t5500/ROOT/ubuntu
 zfs set mountpoint=/ t5500/ROOT/ubuntu
+#if you have home dataset you need do this mountpoint otherwise you can create a dataset like t5500/ROOT/ubuntu/home
+zfs set mountpoint=/ data/home  
 zfs snapshot t5500/ROOT/ubuntu@pre-reboot
 umount /mnt
-zpool export t5500
+zpool export -a
 # reboot
 ```
 If you get an error saying that the pool cannot be exported, run the command below:
@@ -132,8 +131,8 @@ Swap:       1048572           0     1048572
 
 ln -sf /dev/ata-TOSHIBA_DT01ACA200_46GR399KAS-part1 /dev/ata-TOSHIBA_DT01ACA200_46GR399KAS
 # If you got an error please check if the links are correct
-sudo apt-get update
-sudo apt-get dist-upgrade
+sudo apt update
+sudo apt dist-upgrade
 
 ```
 Now you have finish
@@ -167,7 +166,8 @@ sudo apt-get update
 ```
 zpool add tank spare /dev/disk/by-id/*disk_id*
 ```
-## Network-manager
+## Network
+#<a name="bondingSetup">Bonding setup</a>
 before to this commands please check if your are using network-manager
 ```
 "nmcli dev status"
@@ -188,7 +188,52 @@ Remove Network Manager
 "systemclt stop networkmanager.service"
 "systemclt disable networkmanager.service"
 "apt remove --purge network-manager"
-"Configure your network manually"
+```
+Now we can procedd with bonding setup
+```
+"sudo modprobe bonding"
+"sudo apt install ifenslave" #if you do not want to install ifenslave follow <athis procedure
+
+"/etc/network/interfaces"
+"auto lo eno1 eno2 bond0"
+"iface lo inet loopback"
+
+"iface eno1 inet manual
+    bond-master bond0
+
+iface eno2 inet manual
+    bond-master bond0
+
+iface bond0 inet static
+        address 192.168.1.45.
+        netmask 255.255.255.0
+        gateway 128.178.242.1"
+
+We can now create the bonding interface and add the network interface as slaves for it       
+
+"ip link add bond0 type bond mode 802.3ad
+ip link set eno1 down && ip link set eno2 down      
+ip link set eno1 master bond0 
+ip link set eno2 master bond0"
+
+Check you DNS server
+
+"/etc/resolv.conf
+nameserver 8.8.8.8"
+
+We can restart the network and test it
+
+"service networking restart
+ping 8.8.8.8"
+  
+Check to see if fail-over now works by removing eno1 from bond0:
+
+Check if bonding  is enabled
+"lsmod |grep bond"
+remove one interface and check if you can ping 8.8.8.8
+"ifenslave -d eno1 bond0"
+add it back
+"ifenslave eno1 bond0"
 
 ```
 Resolv.conf reset at each reboot
