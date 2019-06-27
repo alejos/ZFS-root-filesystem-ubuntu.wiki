@@ -65,7 +65,7 @@ for d in proc sys dev; do mount --bind /$d /t5500/ROOT/ubuntu/$d; done
 # chroot /t5500/ROOT/ubuntu
 echo "nameserver 8.8.8.8" | tee -a /etc/resolv.conf
 apt-get update
-apt install -y openssh-server vim net-tools zfs-initramfs #if you want to do a <a name="bondingSetup">bonding</a> apt install -y ifenslave
+apt install -y openssh-server vim net-tools zfs-initramfs ifenslave #if you want to do a [bonding](#bondingSetup)
 ## You can add your ssh keys into ***/root/.ssh/authorized_keys***
 apt remove network-manager -y ## network is more stable with a setup in /etc/network/interfaces
 # nano /etc/default/grub       ## Find GRUB_CMDLINE_LINUX= and add "boot=zfs rpool=t5500 bootfs=t5500/ROOT/ubuntu"
@@ -167,15 +167,15 @@ sudo apt-get update
 zpool add tank spare /dev/disk/by-id/*disk_id*
 ```
 ## Network
-#<a name="bondingSetup">Bonding setup</a>
+# <a name="bondingSetup">Bonding setup</a>
 before to this commands please check if your are using network-manager
 ```
-"nmcli dev status"
+nmcli dev status
 ```
 to disable Network Manager on Ubuntu :
 ```
-"sudo service network-manager stop"
-"sudo service network-manager disable"
+sudo service network-manager stop
+sudo service network-manager disable
 
 ```
 For ubuntu 18.04.2
@@ -185,20 +185,23 @@ sudo systemctl disable NetworkManager
 ```
 Remove Network Manager 
 ```
-"systemclt stop networkmanager.service"
-"systemclt disable networkmanager.service"
-"apt remove --purge network-manager"
+systemclt stop networkmanager.service
+systemclt disable networkmanager.service
+apt remove --purge network-manager
 ```
 Now we can procedd with bonding setup
 ```
-"sudo modprobe bonding"
-"sudo apt install ifenslave" #if you do not want to install ifenslave follow <athis procedure
+sudo modprobe bonding
+sudo apt install ifenslave #if you do not want to install ifenslave follow [this procedure](#withoutIfenslave) 
 
-"/etc/network/interfaces"
-"auto lo eno1 eno2 bond0"
-"iface lo inet loopback"
+Add the network configuration
 
-"iface eno1 inet manual
+nano /etc/network/interfaces
+
+auto lo eno1 eno2 bond0
+iface lo inet loopback
+
+iface eno1 inet manual
     bond-master bond0
 
 iface eno2 inet manual
@@ -207,34 +210,33 @@ iface eno2 inet manual
 iface bond0 inet static
         address 192.168.1.45.
         netmask 255.255.255.0
-        gateway 128.178.242.1"
+        gateway 128.178.242.1
 
 We can now create the bonding interface and add the network interface as slaves for it       
 
-"ip link add bond0 type bond mode 802.3ad
+ip link add bond0 type bond mode 802.3ad
 ip link set eno1 down && ip link set eno2 down      
 ip link set eno1 master bond0 
-ip link set eno2 master bond0"
+ip link set eno2 master bond0
 
 Check you DNS server
 
-"/etc/resolv.conf
-nameserver 8.8.8.8"
+/etc/resolv.conf
+nameserver 8.8.8.8
 
 We can restart the network and test it
 
-"service networking restart
-ping 8.8.8.8"
+service networking restart
+ping 8.8.8.8
   
 Check to see if fail-over now works by removing eno1 from bond0:
 
 Check if bonding  is enabled
-"lsmod |grep bond"
+lsmod |grep bond
 remove one interface and check if you can ping 8.8.8.8
-"ifenslave -d eno1 bond0"
+ifenslave -d eno1 bond0
 add it back
-"ifenslave eno1 bond0"
-
+ifenslave eno1 bond0
 ```
 Resolv.conf reset at each reboot
 ```
@@ -267,13 +269,15 @@ nameserver 8.8.8.8
 then you can change the network configuration in "/etc/network/interface"
 
 ## Apt-get update failed streamcli
-Make sure to do 
+ 
 ```
 sudo apt-get upgrade
 sudo apt-get update
 ```
+
 ## Grub-probe:error:failed to get canonical path of /cow.
 Your links isn't correct so you can unlink them and recreate again
+
 ```
 ln -sf /dev/diskA-part1 /dev/diskA
 ln -sf /dev/diskB-part1 /dev/diskB
@@ -283,10 +287,10 @@ grub-install /dev/disk/by-id/diskA
 grub-install /dev/disk/by-id/diskB
 grub-install /dev/disk/by-id/diskC
 ```
-##
 
 ## Chroot
 Please do your network configuration first then follow the steps below
+
 ```
 sudo apt install zfs-initramfs -y
 zpool import -a
@@ -294,7 +298,6 @@ zfs set mountpoint=/t5500/ROOT/ubuntu t5500/ROOT/ubuntu
 zfs mount -a
 for d in proc sys dev; do mount --bind /$d /t5500/ROOT/ubuntu/$d; done
 chroot /t5500/ROOT/ubuntu
-#when you have finished follow those commands
 exit
 umount -R /t5500/ROOT/ubuntu
 zfs set mountpoint=/ t5500/ROOT/ubuntu
@@ -307,5 +310,5 @@ reboot
 ```
 Solution :
 chmod g+w /var/cache/app-info/xapian/default -R
-
+```
 
